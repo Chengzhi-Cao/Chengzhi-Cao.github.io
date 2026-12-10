@@ -83,11 +83,7 @@
 </head>
 <body>
 
-<bgsound src="./music/A_Evolve.mp3" autostart=true loop=infinite>   
-
-<audio id="bg-music" autoplay loop>
-  <source src="./music/A_Evolve.mp3" type="audio/mp3">
-</audio>
+<audio id="bg-music" src="./music/A_Evolve.mp3" autoplay preload="auto"></audio>
 
 
 
@@ -98,12 +94,69 @@
         <!-- <a href="#competition">Competition</a> -->
         <a href="#miscellaneous">Misc</a>
         <a href="#life">Life</a>
-        <a id="#music" href="index.html">Music</a>
+        <a id="music-btn" href="#" title="Click to play the next song">Music</a>
         <a href="#service">Service</a>
         <!-- <a id="#gallery" href="gallery.html">Gallery</a> -->
 
     </div>
 </nav>
+
+<script>
+  // Background music: starts with A_Evolve; clicking "Music" switches to the next song.
+  (function () {
+    var playlist = [
+      "./music/A_Evolve.mp3",
+      "./music/A_Lost_heart.mp3",
+      "./music/A_old_sensei.mp3",
+      "./music/A_sad.mp3",
+      "./music/A_Sold Out.mp3",
+      "./music/4Born Ready.mp3"
+    ];
+    var current = 0;
+    var player = document.getElementById("bg-music");
+    var btn = document.getElementById("music-btn");
+
+    function songName(i) {
+      return playlist[i].split("/").pop().replace(".mp3", "");
+    }
+    function play(i) {
+      current = (i + playlist.length) % playlist.length;
+      player.src = encodeURI(playlist[current]);
+      btn.title = "Now playing: " + songName(current) + " (click for next song)";
+      var p = player.play();
+      if (p && p.catch) { p.catch(function () {}); }
+    }
+
+    // When a song ends, continue with the next one.
+    player.addEventListener("ended", function () { play(current + 1); });
+
+    // "Music" in the top menu -> next song.
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      play(current + 1);
+    });
+
+    // Try to start A_Evolve right away. Most browsers block sound before the
+    // visitor interacts with the page, so if that happens, start it on the
+    // first click / key press / touch anywhere on the page.
+    btn.title = "Now playing: " + songName(0) + " (click for next song)";
+    var first = player.play();
+    function unlock(e) {
+      if (e && e.target && e.target.closest && e.target.closest("#music-btn")) { return; }
+      if (player.paused) { player.play().catch(function () {}); }
+      ["click", "keydown", "touchstart"].forEach(function (t) {
+        document.removeEventListener(t, unlock, true);
+      });
+    }
+    if (first && first.catch) {
+      first.catch(function () {
+        ["click", "keydown", "touchstart"].forEach(function (t) {
+          document.addEventListener(t, unlock, true);
+        });
+      });
+    }
+  })();
+</script>
 
 
 <!-- <script>
