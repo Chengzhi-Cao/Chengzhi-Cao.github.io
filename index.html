@@ -39,6 +39,45 @@
     object-fit: cover;
     transition: opacity 1s ease-in-out;
   }
+
+  /* Life photo gallery */
+  .life-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 12px 0 20px 0;
+  }
+  .life-gallery a {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    aspect-ratio: 4 / 3;
+  }
+  .life-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .life-gallery a:hover img {
+    transform: scale(1.05);
+  }
+  #life-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+  }
+  #life-lightbox img {
+    max-width: 92vw;
+    max-height: 92vh;
+    border-radius: 4px;
+  }
 </style>
 
 </head>
@@ -58,6 +97,7 @@
         <a href="#publication">Publication</a>
         <!-- <a href="#competition">Competition</a> -->
         <a href="#miscellaneous">Misc</a>
+        <a href="#life">Life</a>
         <a id="#music" href="index.html">Music</a>
         <a href="#service">Service</a>
         <!-- <a id="#gallery" href="gallery.html">Gallery</a> -->
@@ -739,6 +779,43 @@ International Conference on Machine Learning <b>(ICML <font color="#FF0000">Acce
     </p>
           </ul>
 
+
+<div id="life">
+  <h2><font face="Arial"> Life </font></h2>
+  <div class="life-gallery">
+    <a href="./life/web/life_02.jpg"><img src="./life/web/life_02.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_05.jpg"><img src="./life/web/life_05.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_06.jpg"><img src="./life/web/life_06.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_03.jpg"><img src="./life/web/life_03.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_08.jpg"><img src="./life/web/life_08.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_09.jpg"><img src="./life/web/life_09.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_07.jpg"><img src="./life/web/life_07.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_10.jpg"><img src="./life/web/life_10.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_04.jpg"><img src="./life/web/life_04.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_11.jpg"><img src="./life/web/life_11.jpg" alt="Life photo" loading="lazy"></a>
+    <a href="./life/web/life_01.jpg"><img src="./life/web/life_01.jpg" alt="Life photo" loading="lazy" style="object-position: center top;"></a>
+  </div>
+</div>
+
+<div id="life-lightbox"><img src="" alt="Life photo"></div>
+<script>
+  (function () {
+    var box = document.getElementById("life-lightbox");
+    var big = box.querySelector("img");
+    var links = document.querySelectorAll(".life-gallery a");
+    for (var k = 0; k < links.length; k++) {
+      links[k].addEventListener("click", function (e) {
+        e.preventDefault();
+        big.src = this.getAttribute("href");
+        box.style.display = "flex";
+      });
+    }
+    box.addEventListener("click", function () { box.style.display = "none"; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { box.style.display = "none"; }
+    });
+  })();
+</script>
 
 
 <div id="footer">
